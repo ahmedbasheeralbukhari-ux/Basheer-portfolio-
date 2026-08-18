@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Baseer Albukhari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2E2B;
+    --ink-2:#123F3A;
+    --parchment:#F3ECD9;
+    --parchment-dim:#E7DCC0;
+    --gold:#C9A24B;
+    --gold-bright:#E4C878;
+    --maroon:#7A2E2E;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--ink);}
+
+  canvas#bg{
+    position:fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    z-index:0;
+  }
+
+  .veil{
+    position:fixed;
+    top:0;left:0;width:100%;height:100%;
+    z-index:1;
+    pointer-events:none;
+    background:radial-gradient(ellipse at 50% 40%, transparent 0%, rgba(11,46,43,0.55) 70%, var(--ink) 100%);
+  }
+
+  main{position:relative;z-index:2;}
+
+  section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:8vh 8vw;
+    position:relative;
+  }
+
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    margin-bottom:1.4rem;
+    opacity:0.9;
+  }
+
+  h1,h2,h3{
+    font-family:'Amiri',serif;
+    font-weight:700;
+    line-height:1.05;
+  }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    align-items:flex-start;
+    min-height:100svh;
+  }
+  #hero h1{
+    font-size:clamp(2.6rem, 8vw, 6.4rem);
+    max-width:14ch;
+    color:var(--parchment);
+    text-shadow:0 0 60px rgba(201,162,75,0.25);
+  }
+  #hero .role-line{
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    font-size:clamp(1rem,2.4vw,1.35rem);
+    color:var(--parchment-dim);
+    margin-top:1.6rem;
+    max-width:44ch;
+    line-height:1.6;
+  }
+  #hero .role-line strong{color:var(--gold-bright);font-weight:600;}
+  .scroll-cue{
+    position:absolute;
+    bottom:6vh;left:8vw;
+    font-family:'Space Mono',monospace;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--parchment-dim);
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .scroll-cue .line{
+    width:34px;height:1px;background:var(--gold);
+    animation:pulseline 2.2s ease-in-out infinite;
+  }
+  @keyframes pulseline{0%,100%{opacity:0.3;width:34px;}50%{opacity:1;width:52px;}}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:1.2rem;
+    margin-bottom:3rem;
+  }
+  .sec-head h2{
+    font-size:clamp(1.9rem,4.2vw,3.2rem);
+    color:var(--parchment);
+  }
+  .rule{
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, var(--gold), transparent);
+    opacity:0.5;
+  }
+
+  /* ---------- ABOUT ---------- */
+  #about .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:4rem;
+    align-items:start;
+  }
+  #about p{
+    font-size:clamp(1rem,1.6vw,1.18rem);
+    line-height:1.85;
+    color:var(--parchment-dim);
+    max-width:56ch;
+  }
+  #about p + p{margin-top:1.3rem;}
+  .about-card{
+    background:rgba(243,236,217,0.04);
+    border:1px solid rgba(201,162,75,0.25);
+    border-radius:2px;
+    padding:2rem;
+    backdrop-filter:blur(6px);
+  }
+  .about-card .k{
+    font-family:'Space Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    display:block;
+    margin-bottom:0.4rem;
+  }
+  .about-card .v{
+    font-size:1rem;
+    color:var(--parchment);
+    margin-bottom:1.4rem;
+  }
+  .about-card .v:last-child{margin-bottom:0;}
+
+  /* ---------- LANGUAGES ---------- */
+  .lang-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.6rem;
+  }
+  .lang-card{
+    position:relative;
+    padding:2.4rem 1.8rem;
+    border:1px solid rgba(201,162,75,0.22);
+    background:linear-gradient(160deg, rgba(122,46,46,0.14), rgba(11,46,43,0.2));
+    overflow:hidden;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), border-color .3s;
+  }
+  .lang-card:hover{
+    transform:translateY(-8px);
+    border-color:var(--gold);
+  }
+  .lang-card h3{
+    font-size:1.6rem;
+    color:var(--gold-bright);
+    margin-bottom:0.5rem;
+  }
+  .lang-card .native{
+    font-size:0.85rem;
+    color:var(--parchment-dim);
+    font-family:'Space Mono',monospace;
+  }
+
+  /* ---------- SKILLS / SERVICES ---------- */
+  .skill-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:1.4rem;
+  }
+  .skill-card{
+    padding:1.9rem 1.7rem;
+    border-left:2px solid var(--gold);
+    background:rgba(243,236,217,0.035);
+    transition:background .3s, padding-left .3s;
+  }
+  .skill-card:hover{
+    background:rgba(243,236,217,0.07);
+    padding-left:2.1rem;
+  }
+  .skill-card h3{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:1.08rem;
+    color:var(--parchment);
+    margin-bottom:0.55rem;
+  }
+  .skill-card p{
+    font-size:0.92rem;
+    color:var(--parchment-dim);
+    line-height:1.6;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{
+    display:grid;
+    grid-template-columns:180px 1fr;
+    gap:2rem;
+    padding:2rem 0;
+    border-top:1px solid rgba(201,162,75,0.2);
+  }
+  .edu-item:last-child{border-bottom:1px solid rgba(201,162,75,0.2);}
+  .edu-item .mode{
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+  }
+  .edu-item h3{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:1.2rem;
+    color:var(--parchment);
+    margin-bottom:0.35rem;
+  }
+  .edu-item .inst{
+    color:var(--parchment-dim);
+    font-size:0.96rem;
+  }
+
+  /* ---------- CONTACT ---------- */
+  #contact{
+    align-items:flex-start;
+  }
+  #contact h2{
+    font-size:clamp(2.2rem,6vw,4.4rem);
+    color:var(--parchment);
+    max-width:16ch;
+    margin-bottom:2.2rem;
+  }
+  .contact-links{
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+  }
+  .contact-links a{
+    color:var(--gold-bright);
+    text-decoration:none;
+    font-family:'Space Mono',monospace;
+    font-size:clamp(1rem,2vw,1.3rem);
+    border-bottom:1px solid transparent;
+    width:fit-content;
+    transition:border-color .3s, color .3s;
+  }
+  .contact-links a:hover{
+    border-color:var(--gold-bright);
+    color:var(--parchment);
+  }
+  footer{
+    text-align:left;
+    padding:2rem 8vw 3rem;
+    font-family:'Space Mono',monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    color:rgba(243,236,217,0.4);
+  }
+
+  /* ---------- NAV DOTS ---------- */
+  #navdots{
+    position:fixed;
+    right:2.4vw;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:10;
+    display:flex;
+    flex-direction:column;
+    gap:1.1rem;
+  }
+  #navdots button{
+    width:9px;height:9px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:transparent;
+    cursor:pointer;
+    padding:0;
+    transition:background .3s, transform .3s;
+  }
+  #navdots button.active{
+    background:var(--gold);
+    transform:scale(1.3);
+  }
+
+  @media (max-width:820px){
+    section{padding:7vh 6vw;min-height:100vh;min-height:100dvh;}
+    #hero{min-height:100vh;min-height:100dvh;}
+    #about .about-grid{grid-template-columns:1fr;gap:2rem;}
+    .lang-row{grid-template-columns:1fr;gap:1rem;}
+    .skill-grid{grid-template-columns:1fr;}
+    .edu-item{grid-template-columns:1fr;gap:0.4rem;padding:1.6rem 0;}
+    #navdots{display:none;}
+    .about-card{padding:1.5rem;}
+    .contact-links a{font-size:1.05rem;padding:0.3rem 0;}
+  }
+
+  @media (max-width:480px){
+    section{padding:6vh 6vw;}
+    #hero h1{font-size:clamp(2.3rem,11vw,3.4rem);}
+    #hero .role-line{font-size:0.98rem;line-height:1.65;}
+    .sec-head{gap:0.8rem;margin-bottom:2rem;}
+    .sec-head h2{font-size:clamp(1.6rem,7vw,2.2rem);}
+    #about p{font-size:0.98rem;line-height:1.7;}
+    .lang-card{padding:1.8rem 1.4rem;}
+    .lang-card h3{font-size:1.35rem;}
+    .skill-card{padding:1.5rem 1.4rem;}
+    #contact h2{font-size:clamp(2rem,11vw,2.8rem);}
+    .contact-links a{font-size:1rem;word-break:break-word;}
+    .scroll-cue{bottom:4vh;left:6vw;}
+    footer{padding:1.6rem 6vw 2.4rem;}
+  }
+
+  @media (hover:none) and (pointer:coarse){
+    .lang-card:hover, .skill-card:hover{transform:none;}
+    .lang-card:active{border-color:var(--gold);}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .scroll-cue .line{animation:none;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div class="veil"></div>
+
+<nav id="navdots"></nav>
+
+<main>
+
+  <section id="hero" data-idx="0">
+    <div class="eyebrow">Portfolio — Chennai</div>
+    <h1>Ahmed Baseer<br>Albukhari</h1>
+    <p class="role-line">
+      A multi-talented mind working across <strong>Islamic scholarship</strong>,
+      <strong>business advisory</strong>, <strong>project planning</strong> and
+      <strong>design</strong> — fluent in Arabic, English and Tamil.
+    </p>
+    <div class="scroll-cue"><span class="line"></span> Scroll</div>
+  </section>
+
+  <section id="about" data-idx="1">
+    <div class="sec-head"><h2>About</h2><div class="rule"></div></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm Ahmed Baseer Albukhari, currently pursuing a BA in Islamic Studies
+        as a regular student at B.S. Abdul Rahman Crescent Institute of Science
+        and Technology, alongside a BBA through distance education at the
+        Madras University of Distance Education.</p>
+        <p>My work sits at the crossing point of tradition and practicality —
+        I teach Islamic studies and qirath, advise on business, plan projects
+        from idea to execution, and design websites and posters. Three
+        languages — Arabic, English and Tamil — carry that work across
+        different rooms and audiences.</p>
+      </div>
+      <div class="about-card">
+        <span class="k">Regular study</span>
+        <span class="v">BA Islamic Studies — B.S. Abdul Rahman Crescent Institute of Science and Technology</span>
+        <span class="k">Distance study</span>
+        <span class="v">BBA — Madras University of Distance Education</span>
+        <span class="k">Languages</span>
+        <span class="v">Arabic · English · Tamil</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages" data-idx="2">
+    <div class="sec-head"><h2>Languages</h2><div class="rule"></div></div>
+    <div class="lang-row">
+      <div class="lang-card">
+        <h3>Arabic</h3>
+        <div class="native">اَلْعَرَبِيَّة</div>
+      </div>
+      <div class="lang-card">
+        <h3>English</h3>
+        <div class="native">Working &amp; written language</div>
+      </div>
+      <div class="lang-card">
+        <h3>Tamil</h3>
+        <div class="native">தமிழ்</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" data-idx="3">
+    <div class="sec-head"><h2>Skills &amp; Services</h2><div class="rule"></div></div>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Website Creation &amp; Editing</h3>
+        <p>Building and maintaining websites from the ground up.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Poster Creation</h3>
+        <p>Designing posters for events, announcements and campaigns.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Business Advisory</h3>
+        <p>Guiding decisions and strategy as a business advisor.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Project Planning</h3>
+        <p>Structuring projects from concept through to completion.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Islamic Studies &amp; Qirath Teaching</h3>
+        <p>Teaching Islamic studies and the art of Qur'anic recitation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" data-idx="4">
+    <div class="sec-head"><h2>Education</h2><div class="rule"></div></div>
+    <div>
+      <div class="edu-item">
+        <div class="mode">Regular</div>
+        <div>
+          <h3>BA Islamic Studies</h3>
+          <div class="inst">B.S. Abdul Rahman Crescent Institute of Science and Technology</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="mode">Distance</div>
+        <div>
+          <h3>BBA</h3>
+          <div class="inst">Madras University of Distance Education</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-idx="5">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Let's work<br>together.</h2>
+    <div class="contact-links">
+      <a href="tel:8248740489">+91 82487 40489</a>
+      <a href="mailto:ahmedbasheeralbukhari@gmail.com">ahmedbasheeralbukhari@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>Ahmed Baseer Albukhari</footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var canvas = document.getElementById('bg');
+  var renderer, scene, camera, star, particles, mouseX = 0, mouseY = 0;
+  var goldColor = new THREE.Color(0xC9A24B);
+  var maroonColor = new THREE.Color(0x7A2E2E);
+  var tealColor = new THREE.Color(0x1E5F55);
+  var palette = [goldColor, maroonColor, tealColor, goldColor, maroonColor, tealColor];
+
+  function buildGirihStar(points, innerRatio, radius){
+    var shape = new THREE.Shape();
+    var step = Math.PI / points;
+    for(var i=0;i<points*2;i++){
+      var r = (i % 2 === 0) ? radius : radius*innerRatio;
+      var a = i*step - Math.PI/2;
+      var x = Math.cos(a)*r;
+      var y = Math.sin(a)*r;
+      if(i===0) shape.moveTo(x,y); else shape.lineTo(x,y);
+    }
+    shape.closePath();
+    return shape;
+  }
+
+  var isSmall = window.innerWidth < 820;
+
+  function init(){
+    if(typeof THREE === 'undefined') return;
+    renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:!isSmall, alpha:true, powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isSmall ? 1.5 : 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(50, window.innerWidth/window.innerHeight, 0.1, 100);
+    camera.position.z = 9;
+
+    var shape = buildGirihStar(8, 0.5, 2.6);
+    var extrudeSettings = {depth:0.35, bevelEnabled:true, bevelThickness:0.06, bevelSize:0.06, bevelSegments:2};
+    var geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+    var mat = new THREE.MeshStandardMaterial({
+      color: 0xC9A24B,
+      metalness:0.55,
+      roughness:0.35,
+      emissive:0x1a1206,
+      emissiveIntensity:0.4
+    });
+    star = new THREE.Mesh(geo, mat);
+    star.position.set(2.2, 0, -2);
+    scene.add(star);
+
+    var wire = new THREE.Mesh(geo.clone(), new THREE.MeshBasicMaterial({color:0xF3ECD9, wireframe:true, transparent:true, opacity:0.06}));
+    wire.position.copy(star.position);
+    wire.scale.setScalar(1.35);
+    scene.add(wire);
+
+    var light1 = new THREE.PointLight(0xE4C878, 2.2, 30);
+    light1.position.set(5,5,5);
+    scene.add(light1);
+    var light2 = new THREE.PointLight(0x7A2E2E, 1.4, 30);
+    light2.position.set(-6,-3,4);
+    scene.add(light2);
+    scene.add(new THREE.AmbientLight(0x0B2E2B, 1.1));
+
+    var pGeo = new THREE.BufferGeometry();
+    var count = isSmall ? 120 : 260;
+    var pos = new Float32Array(count*3);
+    for(var i=0;i<count;i++){
+      pos[i*3] = (Math.random()-0.5)*30;
+      pos[i*3+1] = (Math.random()-0.5)*30;
+      pos[i*3+2] = (Math.random()-0.5)*20 - 4;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+    var pMat = new THREE.PointsMaterial({color:0xC9A24B, size:0.045, transparent:true, opacity:0.55});
+    particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    window.addEventListener('resize', onResize);
+    window.addEventListener('mousemove', onMouse);
+    window.addEventListener('touchmove', onTouch, {passive:true});
+    animate();
+  }
+
+  function onResize(){
+    if(!renderer) return;
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  }
+
+  function onMouse(e){
+    mouseX = (e.clientX/window.innerWidth - 0.5);
+    mouseY = (e.clientY/window.innerHeight - 0.5);
+  }
+
+  function onTouch(e){
+    if(!e.touches || !e.touches[0]) return;
+    mouseX = (e.touches[0].clientX/window.innerWidth - 0.5) * 0.4;
+    mouseY = (e.touches[0].clientY/window.innerHeight - 0.5) * 0.4;
+  }
+
+  var clock = new THREE.Clock();
+  function animate(){
+    requestAnimationFrame(animate);
+    if(!star) return;
+    var t = clock.getElapsedTime();
+    star.rotation.z = t*0.15;
+    star.rotation.x = Math.sin(t*0.2)*0.15;
+    star.position.x = 2.2 + mouseX*0.6;
+    star.position.y = -mouseY*0.6;
+    particles.rotation.y = t*0.02;
+
+    var scrollT = window.scrollY / (document.body.scrollHeight - window.innerHeight || 1);
+    var segCount = palette.length - 1;
+    var segF = Math.min(scrollT * segCount, segCount - 0.0001);
+    var segI = Math.floor(segF);
+    var mixT = segF - segI;
+    var c = palette[segI].clone().lerp(palette[segI+1], mixT);
+    star.material.color.copy(c);
+    star.material.emissive.copy(c).multiplyScalar(0.18);
+    camera.position.z = 9 - scrollT*1.5;
+
+    renderer.render(scene, camera);
+  }
+
+  init();
+})();
+</script>
+
+<script>
+(function(){
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var nav = document.getElementById('navdots');
+  sections.forEach(function(sec, i){
+    var b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to ' + (sec.id || 'section ' + i));
+    b.addEventListener('click', function(){
+      sec.scrollIntoView({behavior:'smooth'});
+    });
+    nav.appendChild(b);
+  });
+  var dots = nav.querySelectorAll('button');
+
+  function setActive(){
+    var mid = window.scrollY + window.innerHeight/2;
+    var closest = 0, closestDist = Infinity;
+    sections.forEach(function(sec, i){
+      var dist = Math.abs(sec.offsetTop + sec.offsetHeight/2 - mid);
+      if(dist < closestDist){closestDist = dist; closest = i;}
+    });
+    dots.forEach(function(d,i){ d.classList.toggle('active', i===closest); });
+  }
+  window.addEventListener('scroll', setActive, {passive:true});
+  setActive();
+})();
+</script>
+
+</body>
+</html>
